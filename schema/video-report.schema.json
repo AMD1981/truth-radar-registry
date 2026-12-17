@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://truthradar.open/schema/video-report.schema.json",
+  "title": "TruthRadar Public Multi-Model Video Report",
+  "description": "單一公開影片的多模型並陳查核報告結構（禁止個人識別資訊 PII）",
+  "type": "object",
+  "required": ["schemaVersion", "platform", "videoId", "videoMeta", "entries"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "platform": {
+      "type": "string",
+      "enum": ["youtube", "tiktok", "instagram", "facebook"]
+    },
+    "videoId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{4,64}$"
+    },
+    "videoMeta": {
+      "type": "object",
+      "required": ["title", "channelName", "url"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "channelName": { "type": "string", "maxLength": 160 },
+        "channelId": { "type": "string", "maxLength": 64 },
+        "channelKey": { "type": "string", "maxLength": 120 },
+        "videoType": { "type": "string", "enum": ["watch", "shorts", "video", "reel"] },
+        "url": { "type": "string", "pattern": "^https://" },
+        "publishDate": { "type": "string" }
+      }
+    },
+    "consensus": {
+      "type": "object",
+      "description": "由 CI 腳本依 entries 自動彙總，勿手動竄改",
+      "properties": {
+        "entryCount": { "type": "integer", "minimum": 0 },
+        "uniqueModels": { "type": "array", "items": { "type": "string" } },
+        "averageScore": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "riskLevel": {
+          "type": "string",
+          "enum": ["low", "medium", "high", "critical", "insufficient"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["single_entry", "multi_model_consensus", "disputed"]
+        },
+        "updatedAt": { "type": "string" }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "required": ["entryId", "analyzedAt", "model", "overallRisk", "overallScore", "verdictTitle", "summary"],
+        "properties": {
+          "entryId": { "type": "string", "minLength": 6, "maxLength": 80 },
+          "analyzedAt": { "type": "string" },
+          "providerId": { "type": "string" },
+          "model": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "searchGroundingUsed": { "type": "boolean" },
+          "overallRisk": {
+            "type": "string",
+            "enum": ["low", "medium", "high", "critical", "insufficient"]
+          },
+          "overallScore": { "type": "integer", "minimum": 0, "maximum": 100 },
+          "verdictTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "summary": { "type": "string", "minLength": 1, "maxLength": 1500 },
+          "dimensions": { "type": "object" },
+          "claims": { "type": "array" },
+          "manipulationTactics": { "type": "array" },
+          "aiSignals": { "type": "array", "items": { "type": "string" } },
+          "evidenceUrls": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^https?://" }
+          },
+          "publisherId": { "type": "string", "description": "預留：簽章發布者公鑰或組織識別碼" },
+          "signature": { "type": "string", "description": "預留：數位簽章" }
+        }
+      }
+    },
+    "disputes": {
+      "type": "array",
+      "description": "公開異議與更正紀錄（Right of Reply）",
+      "items": {
+        "type": "object",
+        "required": ["createdAt", "reason"],
+        "properties": {
+          "createdAt": { "type": "string" },
+          "reason": { "type": "string" },
+          "referenceUrl": { "type": "string" }
+        }
+      }
+    }
+  }
+}

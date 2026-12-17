@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-12-17T06:52:56.415Z",
+  "totalCount": 1,
+  "items": [
+    {
+      "platform": "youtube",
+      "videoId": "_example_video",
+      "title": "範例影片：誇大標題與斷章取義示範案例",
+      "channelName": "Example News Channel",
+      "channelKey": "21a22a53bf7c4ecf",
+      "url": "https://www.youtube.com/shorts/_example_video",
+      "averageScore": 72,
+      "riskLevel": "high",
+      "status": "multi_model_consensus",
+      "entryCount": 2,
+      "uniqueModels": [
+        "Google Gemini · gemini-2.5-flash",
+        "Anthropic Claude · claude-sonnet-4-20250514"
+      ],
+      "latestAnalyzedAt": "2026-12-16T09:30:00.000Z"
+    }
+  ]
+}

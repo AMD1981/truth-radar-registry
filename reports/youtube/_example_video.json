@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0",
+  "platform": "youtube",
+  "videoId": "_example_video",
+  "videoMeta": {
+    "title": "範例影片：誇大標題與斷章取義示範案例",
+    "channelName": "Example News Channel",
+    "channelKey": "21a22a53bf7c4ecf",
+    "videoType": "shorts",
+    "url": "https://www.youtube.com/shorts/_example_video",
+    "publishDate": "2026-12-01",
+    "channelId": ""
+  },
+  "entries": [
+    {
+      "entryId": "gemini-20261215-01",
+      "analyzedAt": "2026-12-15T08:00:00.000Z",
+      "providerId": "gemini",
+      "model": "Google Gemini · gemini-2.5-flash",
+      "searchGroundingUsed": true,
+      "overallRisk": "high",
+      "overallScore": 74,
+      "verdictTitle": "標題誇大並將過時舊聞移花接木",
+      "summary": "影片引用三年前的舊新聞畫面並搭配恐嚇性標題，與最新官方公開數據不符，且使用強烈情緒煽動詞彙。",
+      "dimensions": {
+        "misinformation": {
+          "score": 78,
+          "level": "high",
+          "reason": "引用過時畫面並與現行數據不符。"
+        },
+        "manipulation": {
+          "score": 75,
+          "level": "high",
+          "reason": "使用恐懼訴求標題與單一歸因話術。"
+        },
+        "hateSpeech": {
+          "score": 15,
+          "level": "low",
+          "reason": "未見針對特定族群之仇恨語句。"
+        },
+        "aiFarm": {
+          "score": 65,
+          "level": "high",
+          "reason": "具備常見批量腳本與機械配音特徵。"
+        }
+      },
+      "claims": [
+        {
+          "quote": "範例主張：聲稱某項公共政策已全面中斷",
+          "status": "misleading",
+          "explanation": "經比對官方公開公告，該政策僅進行例行維護，並未中斷。"
+        }
+      ],
+      "manipulationTactics": [
+        {
+          "tactic": "恐懼訴求與舊聞新炒",
+          "example": "標題使用「徹底完了、馬上刪除」等字眼",
+          "impact": "製造急迫與恐慌情緒，促使觀眾未經查證即轉傳。"
+        }
+      ],
+      "aiSignals": [
+        "腳本採用常見內容農場結尾套語"
+      ],
+      "evidenceUrls": [
+        "https://www.cna.com.tw/"
+      ]
+    },
+    {
+      "entryId": "claude-20261216-02",
+      "analyzedAt": "2026-12-16T09:30:00.000Z",
+      "providerId": "anthropic",
+      "model": "Anthropic Claude · claude-sonnet-4-20250514",
+      "searchGroundingUsed": false,
+      "overallRisk": "high",
+      "overallScore": 70,
+      "verdictTitle": "明顯情緒操弄與未經證實之誇大推論",
+      "summary": "影片以極端二元對立框架描述事件，缺乏一手數據支持，並重複使用恐慌誘餌詞彙。",
+      "dimensions": {
+        "misinformation": {
+          "score": 70,
+          "level": "high",
+          "reason": "主張缺乏一手出處佐證。"
+        },
+        "manipulation": {
+          "score": 80,
+          "level": "critical",
+          "reason": "強烈恐懼訴求與斷章取義。"
+        },
+        "hateSpeech": {
+          "score": 10,
+          "level": "low",
+          "reason": "無明顯仇恨言論。"
+        },
+        "aiFarm": {
+          "score": 60,
+          "level": "high",
+          "reason": "高度模板化短影音結構。"
+        }
+      },
+      "claims": [],
+      "manipulationTactics": [],
+      "aiSignals": [],
+      "evidenceUrls": []
+    }
+  ],
+  "disputes": [],
+  "consensus": {
+    "entryCount": 2,
+    "uniqueModels": [
+      "Google Gemini · gemini-2.5-flash",
+      "Anthropic Claude · claude-sonnet-4-20250514"
+    ],
+    "averageScore": 72,
+    "riskLevel": "high",
+    "status": "multi_model_consensus",
+    "updatedAt": "2026-12-17T06:52:56.409Z"
+  }
+}
